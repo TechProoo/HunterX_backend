@@ -48,7 +48,7 @@ npx @railway/cli up --service hunterx-api
 npx @railway/cli domain --service hunterx-api
 ```
 
-The page is told where this is in `Survey/netlify.toml`, as `VITE_API_URL`. Change it there if the address changes, then deploy the page again.
+The page reaches it through the redirects in `Survey/netlify.toml`. Change the address there if it changes, then deploy the page again.
 
 Add `?from=name` to the link you share, such as `?from=ui-group`, to see where people came from.
 
