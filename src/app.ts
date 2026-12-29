@@ -5,7 +5,7 @@ import helmet from 'helmet'
 import { AppModule } from './app.module.js'
 import { env } from './config.js'
 
-/** Builds the app. Used by main.ts, and by the Netlify function. */
+/** Builds the app without starting it. */
 export async function createApp() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false, abortOnError: false })
   app.set('trust proxy', Number(env('TRUST_PROXY', '0')))

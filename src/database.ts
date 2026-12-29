@@ -18,7 +18,6 @@ export function createPool(): Pool {
     // connection is encrypted, but the server's identity is not checked.
     ssl: local ? false : caFile ? { ca: readFileSync(caFile, 'utf8') } : { rejectUnauthorized: false },
     max: Number(env('DATABASE_POOL_MAX', local ? '1' : '5')),
-    maxUses: Number(env('DATABASE_MAX_USES', '0')) || Infinity,
     connectionTimeoutMillis: 10_000,
   })
   // An idle connection dropping must not take the whole app down.
